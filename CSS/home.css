@@ -1,18 +1,17 @@
 /* =========================================================
    SEÇÃO PRINCIPAL
 ========================================================= */
+
 html,
 body {
     width: 100%;
     margin: 0;
     overflow-x: hidden;
-    /*Esconde tudo que passa da tela no eixo orisontal  */
-    background-color: var(--color-black);
+    background-color: var(--theme-bg);
 }
 
 * {
     box-sizing: border-box;
-
 }
 
 .centersection {
@@ -20,15 +19,13 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-
-    background-color: var(--color-black);
-
+    background-color: var(--theme-bg);
 }
-
 
 /* =========================================================
    ÁREA DE ADOÇÃO
 ========================================================= */
+
 
 #secaodeadocao {
     position: relative;
@@ -41,11 +38,31 @@ body {
     display: flex;
     justify-content: center;
     align-items: flex-end;
+
     background-image: url(../assets/imagens/funda_da_pagina.png);
     background-repeat: no-repeat;
-    background-position: -38%;
+    background-position: 36%;
     background-position-y: 116%;
+}
 
+body.tema-claro #secaodeadocao {
+    position: relative;
+    width: 100%;
+    max-width: 1280px;
+    min-height: 63vh;
+    height: 46rem;
+    padding: 0 2rem;
+
+    background-image: url(../assets/imagens/gato_fundo_tema_claro.png);
+    background-repeat: no-repeat;
+    background-position: 308%;
+    background-size: 74rem;
+    background-position-x: 187%;
+}
+
+body.tema-claro #texto {
+    left: -1%;
+    top: 30%;
 }
 
 #texto {
@@ -56,10 +73,19 @@ body {
     top: 26%;
 }
 
+.botao-tema {
+    background-color: var(--theme-bg-botao);
+    color: var(--theme-text-botao);
+}
+
+.botao-tema a {
+    color: var(--theme-text-botao);
+}
+
 h1 {
     font-size: 98px;
     line-height: 0.9;
-    color: var(--color-white);
+    color: var(--theme-text);
 }
 
 p {
@@ -67,9 +93,8 @@ p {
     font-size: 30px;
     padding-bottom: 30px;
     line-height: 1.3;
-    color: var(--color-white);
+    color: var(--theme-text);
 }
-
 
 /* =========================================================
    CONTINUAÇÃO DA PÁGINA
@@ -80,7 +105,7 @@ p {
     min-height: 400px;
 
     padding: 3.5rem 5rem;
-    background-color: var(--color-black);
+    background-color: var(--theme-bg);
 
     display: flex;
     flex-direction: column;
@@ -88,9 +113,7 @@ p {
     justify-content: center;
 
     text-align: center;
-
 }
-
 
 /* =========================================================
    TÍTULO DA CONTINUAÇÃO
@@ -98,18 +121,13 @@ p {
 
 #continuacao h2 {
     margin: 0;
-
     font-size: 2.4rem;
     line-height: 1.1;
-
-    color: var(--color-white);
-    /* #A41414 */
+    color: var(--theme-text);
 }
-
 
 #continuacao h2::after {
     content: "";
-
     display: block;
 
     width: 70px;
@@ -117,12 +135,9 @@ p {
 
     margin: 12px auto 0;
 
-    background-color: var(--color-yellou);
-    /* #EC6159 */
-
+    background-color: var(--theme-yellou);
     border-radius: 10px;
 }
-
 
 /* =========================================================
    TEXTO DA CONTINUAÇÃO
@@ -136,10 +151,8 @@ p {
     font-size: 1.05rem;
     line-height: 1.5;
 
-    color: var(--color-gray);
-    /* #423932 */
+    color: var(--theme-muted);
 }
-
 
 /* =========================================================
    OPÇÕES
@@ -156,21 +169,18 @@ p {
     display: flex;
     justify-content: center;
     align-items: stretch;
-
     gap: 2.5rem;
-
-
 
     box-sizing: border-box;
     z-index: 4;
+
     border: 2px solid transparent;
     border-radius: 20px;
+
     background:
-        linear-gradient(var(--color-black), var(--color-black)) padding-box,
-        linear-gradient(to top, var(--color-black), var(--color-white)) border-box;
-
+        linear-gradient(var(--theme-card), var(--theme-card)) padding-box,
+        linear-gradient(to top, var(--theme-bg), var(--theme-text)) border-box;
 }
-
 
 /* =========================================================
    CADA OPÇÃO
@@ -188,7 +198,6 @@ p {
     overflow: hidden;
 }
 
-
 /* =========================================================
    ÍCONE / CÍRCULO
 ========================================================= */
@@ -205,15 +214,12 @@ p {
 
     font-size: 1.8rem;
 
-    background-color: var(--color-white);
-    /* #EC6159 */
-    color: var(--color-gray);
-    /* #A41414 */
+    background-color: var(--theme-bg-botao);
+    color: var(--theme-text-botao);
 
     border-radius: 50%;
     overflow: hidden;
 }
-
 
 /* =========================================================
    TÍTULO DA OPÇÃO
@@ -221,13 +227,9 @@ p {
 
 .opcao h3 {
     margin: 0 0 0.5rem;
-
     font-size: 1.25rem;
-
-    color: var(--color-white);
-    /* #A41414 */
+    color: var(--theme-text);
 }
-
 
 /* =========================================================
    BOTÃO DA OPÇÃO
@@ -237,9 +239,12 @@ p {
     width: 130px;
     height: 2.5rem;
     margin-top: 1rem;
+
     border-radius: 2rem;
-    background-color: var(--color-white);
-    color: var(--color-black);
+
+    background-color: var(--theme-bg);
+    color: var(--theme-text);
+
     font-size: 0.9rem;
     font-weight: bold;
 
@@ -251,14 +256,12 @@ p {
         border-color 0.4s ease;
 }
 
-
 .opcao button:hover {
-    background-color: var(--color-yellou);
+    background-color: var(--theme-grey-claro);
+    color: var(--theme-text-botao);
 
     transform: translateY(-2px);
 }
-
-
 
 #texto-continuacao {
     z-index: 4;
@@ -267,6 +270,10 @@ p {
 .img-opcao {
     height: 3rem;
 }
+
+/* =========================================================
+   RESPONSIVIDADE - TABLET
+========================================================= */
 
 @media (max-width: 768px) {
 
@@ -282,27 +289,32 @@ p {
         width: 103%;
     }
 
-
     #secaodeadocao {
         width: 100%;
         padding: 0 1rem;
         align-items: flex-start;
         justify-content: center;
         overflow: hidden;
-        background-image: url(../assets/imagens/funda_da_pagina.png);
-        background-repeat: no-repeat;
+
         background-position: 8%;
         background-position-y: 91%;
-
     }
 
-
-
+    /* Tema claro no tablet */
+    body.tema-claro #secaodeadocao {
+        background-position: -50%;
+        background-position-y: 71%;
+        background-size: 71rem;
+    }
 }
+
+
+/* =========================================================
+   RESPONSIVIDADE - CELULAR
+========================================================= */
 
 @media (max-width: 640px) {
 
-
     #secaodeadocao {
         width: 100%;
         padding: 0 1rem;
@@ -310,11 +322,9 @@ p {
         justify-content: center;
         overflow: hidden;
         background-image: url(../assets/imagens/funda_da_pagina.png);
-        background-repeat: no-repeat;
-        background-position: 32%;
-        background-position-y: 153%;
-
-
+        background-position: 28%;
+        background-position-y: 95%;
+        background-size: 86rem;
     }
 
     #texto {
@@ -322,7 +332,7 @@ p {
         width: 84%;
         max-width: 450px;
         height: auto;
-        padding-top: 11rem;
+        padding-top: 10rem;
     }
 
     #texto h1 {
@@ -334,26 +344,30 @@ p {
         font-size: clamp(1.1rem, 4.5vw, 1.5rem);
     }
 
-
     #continuacao h2 {
         margin: 0;
         font-size: 2.4rem;
         line-height: 1.1;
-        color: var(--color-white);
+        color: var(--theme-text);
     }
 
     #continuacao p {
         max-width: 650px;
-        margin: 1rem auto 0px;
+        margin: 1rem auto 0;
         font-size: 1.05rem;
         line-height: 1.8;
-        color: var(--color-gray);
+        color: var(--theme-muted);
     }
-
 
     .opcoes {
         flex-direction: column;
         align-items: center;
         width: 146%;
+    }
+
+    /* Tema claro no celular */
+    body.tema-claro #secaodeadocao {
+        background-position: 28%;
+        background-size: 73rem;
     }
 }

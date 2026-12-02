@@ -1,106 +1,67 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* =========================
+   PALETA DE CORES
+========================= */
+
 :root {
-
-    /* =========================
-       CORES PRINCIPAIS
-    ========================= */
-
-    --color-red-dark: #7F1515;
-    --color-red: #B91C1C;
-    --color-red-light: #D83232;
-    --color-red-claro: #D92B2B;
-
-
-    /* =========================
-       CORES NEUTRAS
-    ========================= */
-
-    --color-black: #000000;
-    --color-gray-dark: #333333;
-    --color-gray: #666666;
-    --color-grey-escuro: #141212;
-    --color-gray-light: #F2F2F2;
-
-    --color-white: #FFFFFF;
-    --color-white-marrom: #F8EEE5;
-
-
-    /* =========================
-       DESTAQUE
-    ========================= */
-
-    --color-yellou: #F4C95D;
-
-
-    /* =========================
-       FOOTER / ESTADOS
-    ========================= */
-
-    --color-footer-border: rgba(255, 255, 255, 0.15);
-    --color-footer-hover: #F4C95D;
+    --theme-bg: #000000;
+    --theme-text: #FFFFFF;
+    --theme-muted: #BDBDBD;
+    --theme-card: #000000;
+    --theme-bg-botao: #FFFFFF;
+    --theme-text-botao: #000000;
+    --theme-grey: #333333;
+    --theme-grey-claro: #b5b5b5;
+    --theme-yellou: #F4C95D;
+    --theme-red-dark: #7F1515;
 }
 
-.header{
-    background-color: var(--color-black);  
-    
+/* =========================
+   TEMA CLARO
+========================= */
+
+body.tema-claro {
+    --theme-bg: #FFFFFF;
+    --theme-text: #141212;
+    --theme-muted: #666666;
+    --theme-card: #FFFFFF;
+    --theme-bg-botao: #000000;
+    --theme-text-botao: #FFFFFF;
 }
 
+/* =========================
+   CONFIGURAÇÕES GERAIS
+========================= */
 
 * {
     box-sizing: border-box;
     margin: 0;
 }
 
-
-
-/* =========================
-   CONFIGURAÇÕES GERAIS
-========================= */
-
-
-/* =========================
-   MAIN
-========================= */
-
-main{ 
-    width: 100%; 
+body {
+    background-color: var(--theme-bg);
+    color: var(--theme-text);
 }
 
-
-/* =========================
-   IMAGENS
-========================= */
+main {
+    width: 100%;
+}
 
 img {
-    /* max-width: 100%; */
     display: block;
 }
 
-
-/* =========================
-   LINKS
-========================= */
-
 a {
     text-decoration: none;
-    color: inherit;
+    color: var(--theme-text);
 }
-
-
-/* =========================
-   BOTÕES
-========================= */
 
 button {
     font-family: inherit;
     cursor: pointer;
 }
-
-
-/* =========================
-   FORMULÁRIOS
-========================= */
 
 input,
 textarea,
@@ -109,18 +70,54 @@ button {
     font: inherit;
 }
 
-.footer {
-    background-color: var(--color-grey-escuro);
-    color: var(--color-white);
-    padding: 4rem 7% 0;
+/* =========================
+   HEADER
+========================= */
 
+.header {
+    position: relative; /* referência para o menu flutuante no celular */
+    background-color: var(--theme-bg);
+    color: var(--theme-text);
+}
+
+/* =========================
+   BOTÃO DE TEMA (botão da home)
+========================= */
+
+.botao-tema {
+    background-color: var(--theme-bg-botao);
+    color: var(--theme-text-botao);
+}
+
+.botao-tema a {
+    color: var(--theme-text-botao);
+}
+
+.logo-tema {
+    content: url(../assets/imagens/gato_da_logo.png);
+}
+
+body.tema-claro .logo-tema {
+    content: url("../assets/imagens/gato_da_logo_preto.png");
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+body.tema-claro .footer {
+    background-color: var(--theme-grey-claro);
+    color: var(--theme-text);
+    padding: 4rem 7% 0;
     margin-top: 4rem;
 }
 
-
-/* =========================
-   CONTAINER PRINCIPAL
-========================= */
+.footer {
+    background-color: var(--theme-grey);
+    color: var(--theme-text);
+    padding: 4rem 7% 0;
+    margin-top: 4rem;
+}
 
 .footer-container {
     max-width: 1400px;
@@ -133,10 +130,7 @@ button {
     padding-bottom: 3rem;
 }
 
-
-/* =========================
-   IDENTIDADE
-========================= */
+/* IDENTIDADE */
 
 .footer-brand {
     max-width: 350px;
@@ -145,46 +139,33 @@ button {
 .footer-logo {
     width: 166px;
     height: 72px;
-
     object-fit: contain;
 }
 
 .footer-brand h2 {
     margin: 0 0 1rem;
-
     font-size: 1.8rem;
     font-weight: 700;
 }
 
 .footer-brand p {
-    color: var(--color-white-marrom);
-
+    color: var(--theme-text);
     font-size: 0.95rem;
     line-height: 1.7;
-
     margin: 0;
 }
 
-
-/* =========================
-   TÍTULOS
-========================= */
+/* TÍTULOS */
 
 .footer h3 {
     position: relative;
-
     margin: 0 0 1.5rem;
-
     font-size: 1.05rem;
     font-weight: 700;
 }
 
-
-/* Pequena linha abaixo do título */
-
 .footer h3::after {
     content: "";
-
     display: block;
 
     width: 35px;
@@ -192,14 +173,11 @@ button {
 
     margin-top: 0.6rem;
 
-    background-color: var(--color-yellou);
+    background-color: var(--theme-yellou);
     border-radius: 10px;
 }
 
-
-/* =========================
-   LINKS
-========================= */
+/* LINKS */
 
 .footer-links,
 .footer-project {
@@ -209,10 +187,8 @@ button {
 }
 
 .footer a {
-    color: var(--color-white-marrom);
-
+    color: var(--theme-text);
     text-decoration: none;
-
     font-size: 0.95rem;
 
     transition:
@@ -220,57 +196,39 @@ button {
         transform 0.2s ease;
 }
 
-
-/* Ícones dos links */
-
 .footer a i {
     width: 22px;
-
     margin-right: 0.4rem;
-
     text-align: center;
 }
 
-
-/* Hover */
-
 .footer-links a:hover,
 .footer-project a:hover {
-    color: var(--color-yellou);
-
+    color: var(--theme-bg);
     transform: translateX(4px);
 }
 
-
-/* =========================
-   DESENVOLVIMENTO
-========================= */
+/* DESENVOLVIMENTO */
 
 .footer-social p {
-    color: var(--color-white-marrom);
-
+    color: var(--theme-text);
     line-height: 1.6;
-
     font-size: 0.9rem;
-
     margin-bottom: 1.2rem;
 }
+
 .github-link {
     display: inline-flex;
-
     align-items: center;
     justify-content: center;
-
     gap: 0.6rem;
 
     padding: 0.7rem 1.2rem;
 
-    background-color: var(--color-black);
-
+    background-color: var(--theme-bg);
     border-radius: 8px;
 
-    color: var(--color-white) !important;
-
+    color: var(--theme-text) !important;
     font-weight: 600;
 
     transition:
@@ -283,21 +241,15 @@ button {
 }
 
 .github-link:hover {
-    background-color: var(--color-gray-dark);
-
+    background-color: var(--theme-grey-claro);
     transform: translateY(-2px);
 }
 
-
-/* =========================
-   REDES SOCIAIS
-========================= */
+/* REDES SOCIAIS */
 
 .social-icons {
     display: flex;
-
     gap: 0.7rem;
-
     margin-top: 1.5rem;
 }
 
@@ -306,13 +258,11 @@ button {
     height: 38px;
 
     display: flex;
-
     align-items: center;
     justify-content: center;
 
     border-radius: 50%;
-
-    background-color: rgba(255, 255, 255, 0.1);
+    background-color: var(--theme-bg);
 
     transition:
         background-color 0.2s ease,
@@ -322,47 +272,39 @@ button {
 
 .social-icons a i {
     margin: 0;
-
     font-size: 1.1rem;
 }
 
 .social-icons a:hover {
-    background-color: var(--color-yellou);
-
-    color: var(--color-red-dark);
-
+    background-color: transparent;
+    color: var(--theme-card);
     transform: translateY(-3px);
 }
 
-
-
+/* FOOTER INFERIOR */
 
 .footer-bottom {
     max-width: 1400px;
-
     margin: 0 auto;
-
     padding: 1.5rem 0;
 
-    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    border-top: 1px solid var(--theme-muted);
 
     display: flex;
-
     justify-content: space-between;
     align-items: center;
-
     gap: 1rem;
 }
 
 .footer-bottom p {
     margin: 0;
-
-    color: rgba(255, 255, 255, 0.7);
-
+    color: var(--theme-muted);
     font-size: 0.8rem;
 }
 
-
+/* =========================
+   RESPONSIVIDADE - FOOTER
+========================= */
 
 @media (max-width: 640px) {
 
@@ -375,7 +317,6 @@ button {
         padding: 2rem 1rem;
     }
 
-
     .footer-brand {
         display: flex;
         flex-direction: column;
@@ -383,14 +324,12 @@ button {
         max-width: 300px;
     }
 
-    /* Links e projeto */
     .footer-links,
     .footer-project {
         align-items: center;
         gap: 1rem;
     }
 
-    /* Desenvolvimento */
     .footer-social {
         display: flex;
         flex-direction: column;
@@ -406,13 +345,11 @@ button {
         width: fit-content;
     }
 
-   
     .social-icons {
         justify-content: center;
         margin-top: 1.2rem;
     }
 
-    /* Parte inferior */
     .footer-bottom {
         flex-direction: column;
         text-align: center;
@@ -425,3 +362,109 @@ button {
     }
 }
 
+/* =========================
+   BOTÃO DE ALTERNAR TEMA
+========================= */
+
+.bnt-tema {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: transparent;
+    color: var(--theme-text);
+
+    border-radius: 50%;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.bnt-tema:hover {
+    background-color: var(--theme-grey);
+    transform: rotate(15deg);
+}
+
+.bnt-tema i {
+    font-size: 18px;
+}
+
+/* =========================
+   MENU HAMBÚRGUER
+========================= */
+
+/* Desktop: botão escondido */
+.menu-hb {
+    display: none;
+    width: 42px;
+    height: 42px;
+    align-items: center;
+    justify-content: center;
+
+    background-color: transparent;
+    color: var(--theme-text);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.menu-hb:hover {
+    background-color: var(--theme-grey);
+}
+
+.menu-hb i {
+    font-size: 22px;
+}
+
+/* Grupo: botão de tema + hambúrguer */
+.acoes-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: auto; /* mantém os botões sempre à direita */
+}
+
+/* Desktop: links no meio, botão de tema no fim */
+@media (min-width: 641px) {
+    .menu-links {
+        order: 2;
+    }
+
+    .acoes-nav {
+        order: 3;
+        margin-left: 0;
+    }
+}
+
+/* Celular */
+@media (max-width: 640px) {
+    .menu-hb {
+        display: flex !important;
+    }
+
+    .menu-links {
+        display: none !important;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.2rem;
+        padding: 1rem 0;
+        border-top: 1px solid var(--theme-grey);
+
+        /* Flutua embaixo do header, sem empurrar os botões */
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        width: 100%;
+        background-color: var(--theme-bg);
+        z-index: 50;
+    }
+
+    .menu-links.aberto {
+        display: flex !important;
+    }
+}

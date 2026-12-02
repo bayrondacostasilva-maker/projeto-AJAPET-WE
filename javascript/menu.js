@@ -4,9 +4,9 @@ const iconeMenu = botaoMenu.querySelector("i");
 
 function fecharMenu() {
     listaMenu.classList.remove("aberto");
-    iconeMenu.classList.replace("fa-xmark", "fa-bars");
-    botaoMenu.setAttribute("aria-expanded", "false");
-    botaoMenu.setAttribute("aria-label", "Abrir menu");
+    iconeMenu.classList.replace("fa-xmark", "fa-bars")
+    botaoMenu.setAttribute("aria-expanded", "false")
+    botaoMenu.setAttribute("aria-label", "Abrir menu")
 }
 
 botaoMenu.addEventListener("click", function () {

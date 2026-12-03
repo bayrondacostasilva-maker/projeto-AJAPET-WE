@@ -1,8 +1,8 @@
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background-color: var(--color-black);
-    color: var(--color-white);
+    background-color: var(--theme-bg);
+    color: var(--theme-text);
     line-height: 1.6;
 }
 
@@ -11,14 +11,14 @@ body {
 ========================= */
 
 .inicio {
-    background-color: var(--color-grey-escuro);
+    background-color: var(--theme-grey);
     text-align: center;
     padding: 106px 20px;
 }
 
 .inicio h1 {
     font-size: 42px;
-    color: var(--color-white);
+    color: var(--theme-text);
     margin-bottom: 15px;
 }
 
@@ -26,15 +26,15 @@ body {
     max-width: 700px;
     margin: 0 auto;
     font-size: 18px;
-    color: var(--color-gray-light);
+    color: var(--theme-muted);
 }
 
 .botao {
     display: inline-block;
     margin-top: 25px;
     padding: 12px 25px;
-    background-color: var(--color-gray-light);
-    color: var(--color-black);
+    background-color: var(--theme-bg-botao);
+    color: var(--theme-text-botao);
     text-decoration: none;
     border-radius: 8px;
     font-weight: bold;
@@ -42,7 +42,7 @@ body {
 }
 
 .botao:hover {
-    background-color: var(--color-gray);
+    background-color: var(--theme-grey-claro);
     transform: translateY(-2px);
 }
 
@@ -62,13 +62,13 @@ main {
 }
 
 .titulo h2 {
-    color: var(--color-white);
+    color: var(--theme-text);
     font-size: 30px;
     margin-bottom: 10px;
 }
 
 .titulo p {
-    color: var(--color-gray-light);
+    color: var(--theme-muted);
 }
 
 /* =========================
@@ -82,7 +82,7 @@ main {
 }
 
 .card {
-    background-color: var(--color-grey-escuro);
+    background-color: var(--theme-bg-card);
     padding: 30px;
     border-radius: 15px;
     box-shadow: 0 3px 12px rgba(255, 255, 255, 0.05);
@@ -91,17 +91,17 @@ main {
 
 .card:hover {
     transform: translateY(-6px);
-    box-shadow: var(--color-gray-light)
+    box-shadow: 0 5px 15px rgba(181, 181, 181, 0.2);
 }
 
 .card h3 {
-    color: var(--color-white);
+    color: var(--theme-text-botao);
     font-size: 22px;
     margin-bottom: 10px;
 }
 
 .card p {
-    color: var(--color-gray-light);
+    color: var(--theme-text-botao);
 }
 
 /* =========================
@@ -111,22 +111,22 @@ main {
 .responsabilidade {
     margin-top: 60px;
     padding: 40px;
-    background-color: var(--color-grey-escuro);
-    color: var(--color-white);
-    border: 1px solid var(--color-red-dark);
+    background-color: var(--theme-grey);
+    color: var(--theme-text);
+    border: 1px solid var(--theme-red-dark);
     border-radius: 15px;
     text-align: center;
 }
 
 .responsabilidade h2 {
     margin-bottom: 15px;
-    color: var(--color-white);
+    color: var(--theme-text);
 }
 
 .responsabilidade p {
     max-width: 800px;
     margin: 0 auto;
-    color: var(--color-gray-light);
+    color: var(--theme-muted);
 }
 
 /* =========================

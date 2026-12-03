@@ -12,6 +12,7 @@
     --theme-card: #000000;
     --theme-bg-botao: #FFFFFF;
     --theme-text-botao: #000000;
+    --theme-bg-card : #b9b7b7;
     --theme-grey: #333333;
     --theme-grey-claro: #b5b5b5;
     --theme-yellou: #F4C95D;
@@ -23,12 +24,17 @@
 ========================= */
 
 body.tema-claro {
+    --theme-bg-card : #554d4d;
     --theme-bg: #FFFFFF;
     --theme-text: #141212;
     --theme-muted: #666666;
     --theme-card: #FFFFFF;
     --theme-bg-botao: #000000;
     --theme-text-botao: #FFFFFF;
+    --theme-grey: #333333;
+    --theme-grey-claro: #b5b5b5;
+    --theme-yellou: #F4C95D;
+    --theme-red-dark: #7F1515;
 }
 
 /* =========================
@@ -75,7 +81,8 @@ button {
 ========================= */
 
 .header {
-    position: relative; /* referência para o menu flutuante no celular */
+    position: relative;
+    /* referência para o menu flutuante no celular */
     background-color: var(--theme-bg);
     color: var(--theme-text);
 }
@@ -100,6 +107,8 @@ button {
 body.tema-claro .logo-tema {
     content: url("../assets/imagens/gato_da_logo_preto.png");
 }
+
+
 
 /* =========================
    FOOTER
@@ -228,7 +237,7 @@ body.tema-claro .footer {
     background-color: var(--theme-bg);
     border-radius: 8px;
 
-    color: var(--theme-text) !important;
+
     font-weight: 600;
 
     transition:
@@ -241,7 +250,8 @@ body.tema-claro .footer {
 }
 
 .github-link:hover {
-    background-color: var(--theme-grey-claro);
+    background-color: var(--theme-bg-botao);
+    color: var(--theme-text-botao) !important;
     transform: translateY(-2px);
 }
 
@@ -276,8 +286,8 @@ body.tema-claro .footer {
 }
 
 .social-icons a:hover {
-    background-color: transparent;
-    color: var(--theme-card);
+    background-color: var(--theme-bg-botao);
+    color: var(--theme-text-botao);
     transform: translateY(-3px);
 }
 
@@ -384,7 +394,8 @@ body.tema-claro .footer {
 }
 
 .bnt-tema:hover {
-    background-color: var(--theme-grey);
+    background-color: var(--theme-text);
+     color: var(--theme-card);
     transform: rotate(15deg);
 }
 
@@ -425,7 +436,8 @@ body.tema-claro .footer {
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    margin-left: auto; /* mantém os botões sempre à direita */
+    margin-left: auto;
+    /* mantém os botões sempre à direita */
 }
 
 /* Desktop: links no meio, botão de tema no fim */

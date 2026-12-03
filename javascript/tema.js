@@ -1,4 +1,3 @@
-
 const botaoTema = document.querySelector("#bnt-tema");
 const pagina = document.body;
 const icone = botaoTema.querySelector("i");

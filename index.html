@@ -43,22 +43,22 @@
                     <p>Informações simples para ajudar você a cuidar, proteger e proporcionar mais bem-estar ao seu animal.</p>
                 </div>
                 <div class="opcoes">
-                    <div class="opcao">
+                    <div class="opcao" data-modal="modal-cuidados">
                         <span><img src="assets/imagens/gato-pata.png" alt="gato-pata" class="img-opcao"></span>
                         <h3>Cuidados</h3>
                         <p>Dicas para cuidar melhor do seu pet e manter seu bem-estar.</p>
-                        <button><a href="../projeto-A.JAPET/cuidado.html/index.html">Conhecer</a></button>
+                        <button>Conhecer</button>
                     </div>
-                    <div class="opcao">
+                    <div class="opcao" data-modal="modal-questionario">
                         <span><img src="assets/imagens/cachorro.png" alt="gato-pequeno" class="img-opcao"></span>
                         <h3>Questionário</h3>
                         <p>Conheça melhor as necessidades e características do seu pet.</p>
-                        <button><a href="questionario/index.html" target="_blank">Responder</a></button>
+                        <button>Responder</button>
                     </div>
-                    <div class="opcao">
+                    <div class="opcao" data-modal="modal-adocao">
                         <span><img src="assets/imagens/gato-preto.png" alt="gato-preto" class="img-opcao"></span>
                         <h3>Adoção</h3>
-                        <p>Conheça melhor as opções e características dos doces disponíveis.</p>
+                        <p>Conheça melhor as opções e características dos animais disponíveis.</p>
                         <button>Conhecer</button>
                     </div>
                 </div>
@@ -102,8 +102,56 @@
                 <p>Instituto Federal do Maranhão — Campus Grajaú</p>
             </div>
         </footer>
+        <dialog id="modal-cuidados" class="modal" aria-labelledby="titulo-cuidados">
+            <div class="modal-conteudo">
+                <button type="button" class="modal-fechar" aria-label="Fechar">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <h3 id="titulo-cuidados">Cuidados com o seu pet</h3>
+                <p>Pequenos hábitos fazem muita diferença na saúde e na felicidade do animal.</p>
+                <ul class="modal-lista">
+                    <li><i class="fa-solid fa-bowl-food"></i><span>Alimentação adequada à espécie, idade e porte, com água fresca sempre disponível.</span></li>
+                    <li><i class="fa-solid fa-syringe"></i><span>Vacinas e vermífugo em dia, seguindo a orientação de um veterinário.</span></li>
+                    <li><i class="fa-solid fa-shower"></i><span>Higiene regular: banho, escovação, unhas e ouvidos.</span></li>
+                </ul>
+                <a href="cuidado/index.html" class="modal-link">Ver todos os cuidados</a>
+            </div>
+        </dialog>
+        <dialog id="modal-questionario" class="modal" aria-labelledby="titulo-questionario">
+            <div class="modal-conteudo">
+                <button type="button" class="modal-fechar" aria-label="Fechar">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <h3 id="titulo-questionario">Informações personalizadas para seu pet</h3>
+                <p>Responda algumas perguntas e receba orientações de acordo com as necessidades do seu pet.</p>
+                <ul class="modal-lista">
+                    <li><i class="fa-solid fa-clock"></i><span>É rápido e simples de responder.</span></li>
+                    <li><i class="fa-solid fa-paw"></i><span>Ajuda a entender melhor a rotina e o perfil do seu animal.</span></li>
+                    <li><i class="fa-solid fa-lightbulb"></i><span>Você recebe dicas de cuidado de acordo com as suas respostas.</span></li>
+                </ul>
+                <a href="questionario/index.html" class="modal-link">Ir para o questionário</a>
+            </div>
+        </dialog>
+
+        <dialog id="modal-adocao" class="modal" aria-labelledby="titulo-adocao">
+            <div class="modal-conteudo">
+                <button type="button" class="modal-fechar" aria-label="Fechar">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <h3 id="titulo-adocao">Informações para adotar seu novo melhor amigo</h3>
+                <p>Descubra como funciona a adoção responsável e encontre seu futuro companheiro.</p>
+                <ul class="modal-lista">
+                    <li><i class="fa-solid fa-house"></i><span>Verifique se você tem espaço e condições de receber um novo morador.</span></li>
+                    <li><i class="fa-solid fa-clock"></i><span>Adotar exige tempo para passeios, brincadeiras e atenção todos os dias.</span></li>
+                    <li><i class="fa-solid fa-wallet"></i><span>Alimentação, vacinas, consultas e castração têm custo.</span></li>
+                    <li><i class="fa-solid fa-heart"></i><span>Adoção é um compromisso para a vida toda do animal.</span></li>
+                </ul>
+                <a href="sobre/index.html" class="modal-link">Adote o que erá te fazer feliz</a>
+            </div>
+        </dialog>
     </main>
     <script src="javascript/tema.js"></script>
     <script src="javascript/menu.js"></script>
+    <script src="javascript/home.js"></script>
 </body>
 </html>

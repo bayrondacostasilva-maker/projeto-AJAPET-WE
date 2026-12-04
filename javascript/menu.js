@@ -27,5 +27,5 @@ listaMenu.querySelectorAll("a").forEach(function (link) {
 });
 
 window.addEventListener("resize", function () {
-    if (window.innerWidth > 640) fecharMenu();
+    if (window.innerWidth > 643) fecharMenu();
 });

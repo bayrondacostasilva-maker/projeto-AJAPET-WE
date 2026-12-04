@@ -2,7 +2,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 
 /* =========================
-   PALETA DE CORES
+   PALETA DE CORES DO TEMA PADRÃO DO SITE
 ========================= */
 
 :root {
@@ -17,10 +17,12 @@
     --theme-grey-claro: #b5b5b5;
     --theme-yellou: #F4C95D;
     --theme-red-dark: #7F1515;
+    --theme-card: #171717;
+    --theme-border: #444444; 
 }
 
 /* =========================
-   TEMA CLARO
+   TEMA DO MODO CLARO DA PAGINA 
 ========================= */
 
 body.tema-claro {
@@ -35,10 +37,143 @@ body.tema-claro {
     --theme-grey-claro: #b5b5b5;
     --theme-yellou: #F4C95D;
     --theme-red-dark: #7F1515;
+    --theme-card: #FFFFFF;
+    --theme-border: #D6D6D0;
 }
 
+.botao-tema {
+    background-color: var(--theme-bg-botao);
+    color: var(--theme-text-botao);
+}
+
+.botao-tema a {
+    color: var(--theme-text-botao);
+}
+
+.logo-tema {
+    content: url(../assets/imagens/gato_da_logo.png);
+}
+
+body.tema-claro .logo-tema {
+    content: url("../assets/imagens/gato_da_logo_preto.png");
+}
+
+
+body.tema-claro .footer {
+    background-color: var(--theme-grey-claro);
+    color: var(--theme-text);
+    padding: 4rem 7% 0;
+    margin-top: 4rem;
+}
 /* =========================
-   CONFIGURAÇÕES GERAIS
+   BOTÃO DE ALTERNAR TEMA
+========================= */
+
+.bnt-tema {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: transparent;
+    color: var(--theme-text);
+
+    border-radius: 50%;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.bnt-tema:hover {
+    background-color: var(--theme-text);
+     color: var(--theme-card);
+    transform: rotate(15deg);
+}
+
+.bnt-tema i {
+    font-size: 18px;
+}
+
+
+/* Desktop: botão escondido (BOTÃO HAMBUGUER) */
+.menu-hb {
+    display: none;
+    width: 42px;
+    height: 42px;
+    align-items: center;
+    justify-content: center;
+
+    background-color: transparent;
+    color: var(--theme-text);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.menu-hb:hover {
+    background-color: var(--theme-grey);
+}
+
+.menu-hb i {
+    font-size: 22px;
+}
+
+/* Grupo: botão de tema + hambúrguer */
+.acoes-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: auto;
+    /* mantém os botões sempre à direita */
+}
+
+/* Desktop: links no meio, botão de tema no fim */
+@media (min-width: 643px) {
+    .menu-links {
+        order: 2;
+    }
+
+    .acoes-nav {
+        order: 3;
+        margin-left: 0;
+    }
+}
+
+/* Celular */
+@media (max-width: 640px) {
+    .menu-hb {
+        display: flex !important;
+    }
+
+    .menu-links {
+        display: none !important;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.2rem;
+        padding: 1rem 0;
+        border-top: 1px solid var(--theme-grey);
+
+        /* Flutua embaixo do header, sem empurrar os botões */
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        width: 100%;
+        background-color: var(--theme-bg);
+        z-index: 50;
+    }
+
+    .menu-links.aberto {
+        display: flex !important;
+    }
+}
+
+
+/* =========================
+   CSS DA PAGINA PADRÃO
 ========================= */
 
 * {
@@ -86,41 +221,6 @@ button {
     background-color: var(--theme-bg);
     color: var(--theme-text);
 }
-
-/* =========================
-   BOTÃO DE TEMA (botão da home)
-========================= */
-
-.botao-tema {
-    background-color: var(--theme-bg-botao);
-    color: var(--theme-text-botao);
-}
-
-.botao-tema a {
-    color: var(--theme-text-botao);
-}
-
-.logo-tema {
-    content: url(../assets/imagens/gato_da_logo.png);
-}
-
-body.tema-claro .logo-tema {
-    content: url("../assets/imagens/gato_da_logo_preto.png");
-}
-
-
-
-/* =========================
-   FOOTER
-========================= */
-
-body.tema-claro .footer {
-    background-color: var(--theme-grey-claro);
-    color: var(--theme-text);
-    padding: 4rem 7% 0;
-    margin-top: 4rem;
-}
-
 .footer {
     background-color: var(--theme-grey);
     color: var(--theme-text);
@@ -369,114 +469,5 @@ body.tema-claro .footer {
 
     .footer-bottom p {
         line-height: 1.5;
-    }
-}
-
-/* =========================
-   BOTÃO DE ALTERNAR TEMA
-========================= */
-
-.bnt-tema {
-    width: 42px;
-    height: 42px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background-color: transparent;
-    color: var(--theme-text);
-
-    border-radius: 50%;
-
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.bnt-tema:hover {
-    background-color: var(--theme-text);
-     color: var(--theme-card);
-    transform: rotate(15deg);
-}
-
-.bnt-tema i {
-    font-size: 18px;
-}
-
-/* =========================
-   MENU HAMBÚRGUER
-========================= */
-
-/* Desktop: botão escondido */
-.menu-hb {
-    display: none;
-    width: 42px;
-    height: 42px;
-    align-items: center;
-    justify-content: center;
-
-    background-color: transparent;
-    color: var(--theme-text);
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-}
-
-.menu-hb:hover {
-    background-color: var(--theme-grey);
-}
-
-.menu-hb i {
-    font-size: 22px;
-}
-
-/* Grupo: botão de tema + hambúrguer */
-.acoes-nav {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-left: auto;
-    /* mantém os botões sempre à direita */
-}
-
-/* Desktop: links no meio, botão de tema no fim */
-@media (min-width: 641px) {
-    .menu-links {
-        order: 2;
-    }
-
-    .acoes-nav {
-        order: 3;
-        margin-left: 0;
-    }
-}
-
-/* Celular */
-@media (max-width: 640px) {
-    .menu-hb {
-        display: flex !important;
-    }
-
-    .menu-links {
-        display: none !important;
-        flex-direction: column;
-        align-items: center;
-        gap: 1.2rem;
-        padding: 1rem 0;
-        border-top: 1px solid var(--theme-grey);
-
-        /* Flutua embaixo do header, sem empurrar os botões */
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        width: 100%;
-        background-color: var(--theme-bg);
-        z-index: 50;
-    }
-
-    .menu-links.aberto {
-        display: flex !important;
     }
 }

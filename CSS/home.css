@@ -1,6 +1,20 @@
-/* =========================================================
-   SEÇÃO PRINCIPAL
-========================================================= */
+/* ==========================================================================
+   ÍNDICE
+   1. BASE (reset e elementos globais)
+   2. TIPOGRAFIA
+   3. LAYOUT: SECTIONS
+   4. IMAGENS DE FUNDO: TEMA ESCURO (padrão)
+   5. IMAGENS DE FUNDO: TEMA CLARO
+   6. BOTÕES
+   7. CARDS / OPÇÕES
+   8. MODAL
+   9. RESPONSIVIDADE (tablet e celular, tema escuro + claro)
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. BASE
+   ========================================================================== */
 
 html,
 body {
@@ -14,6 +28,34 @@ body {
     box-sizing: border-box;
 }
 
+body.modal-aberto {
+    overflow: hidden;
+}
+
+
+/* ==========================================================================
+   2. TIPOGRAFIA
+   ========================================================================== */
+
+h1 {
+    font-size: 98px;
+    line-height: 0.9;
+    color: var(--theme-text);
+}
+
+p {
+    margin-top: 1.1rem;
+    padding-bottom: 30px;
+    font-size: 30px;
+    line-height: 1.3;
+    color: var(--theme-text);
+}
+
+
+/* ==========================================================================
+   3. LAYOUT: SECTIONS
+   ========================================================================== */
+
 .centersection {
     width: 100%;
     display: flex;
@@ -22,10 +64,7 @@ body {
     background-color: var(--theme-bg);
 }
 
-/* =========================================================
-   ÁREA DE ADOÇÃO
-========================================================= */
-
+/* ---------- Seção de adoção (hero) ---------- */
 
 #secaodeadocao {
     position: relative;
@@ -38,87 +77,42 @@ body {
     display: flex;
     justify-content: center;
     align-items: flex-end;
-
-    background-image: url(../assets/imagens/funda_da_pagina.png);
-    background-repeat: no-repeat;
-    background-position: 36%;
-    background-position-y: 116%;
 }
 
-body.tema-claro #secaodeadocao {
-    position: relative;
-    width: 100%;
-    max-width: 1280px;
-    min-height: 63vh;
-    height: 46rem;
-    padding: 0 2rem;
-
-    background-image: url(../assets/imagens/gato_fundo_tema_claro.png);
-    background-repeat: no-repeat;
-    background-position: 308%;
-    background-size: 74rem;
-    background-position-x: 187%;
-}
-
-body.tema-claro #texto {
-    left: -1%;
-    top: 30%;
-}
+/* ---------- Texto do hero ---------- */
 
 #texto {
     position: absolute;
     width: 50%;
     height: 50%;
-    left: 7%;
+    left: 4%;
     top: 26%;
 }
 
-.botao-tema {
-    background-color: var(--theme-bg-botao);
-    color: var(--theme-text-botao);
+body.tema-claro #texto {
+    left: 4%;
+    top: 13%;
 }
 
-.botao-tema a {
-    color: var(--theme-text-botao);
+#texto-continuacao {
+    z-index: 4;
 }
 
-
-h1 {
-    font-size: 98px;
-    line-height: 0.9;
-    color: var(--theme-text);
-}
-
-p {
-    margin-top: 1.1rem;
-    font-size: 30px;
-    padding-bottom: 30px;
-    line-height: 1.3;
-    color: var(--theme-text);
-}
-
-/* =========================================================
-   CONTINUAÇÃO DA PÁGINA
-========================================================= */
+/* ---------- Seção de continuação ---------- */
 
 #continuacao {
     width: 100%;
     min-height: 400px;
-
     padding: 3.5rem 5rem;
-    background-color: var(--theme-bg);
 
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-
     text-align: center;
-}
 
-/* =========================================================
-   TÍTULO DA CONTINUAÇÃO
-========================================================= */
+    background-color: var(--theme-bg);
+}
 
 #continuacao h2 {
     margin: 0;
@@ -130,111 +124,65 @@ p {
 #continuacao h2::after {
     content: "";
     display: block;
-
     width: 70px;
     height: 4px;
-
     margin: 12px auto 0;
-
     background-color: var(--theme-yellou);
     border-radius: 10px;
 }
 
-/* =========================================================
-   TEXTO DA CONTINUAÇÃO
-========================================================= */
-
 #continuacao p {
     max-width: 650px;
-
     margin: 1rem auto 0;
-
     font-size: 1.05rem;
     line-height: 1.5;
-
     color: var(--theme-muted);
 }
 
-/* =========================================================
-   OPÇÕES
-========================================================= */
 
-.opcoes {
-    position: relative;
-    width: 134%;
-    max-width: 895px;
+/* ==========================================================================
+   4. IMAGENS DE FUNDO: TEMA ESCURO (padrão)
+   Técnica: altura proporcional à seção + ancoragem nas bordas.
+   Só dois valores precisam de ajuste: background-size e o deslocamento.
+   ========================================================================== */
 
-    margin-top: 2.2rem;
-    padding: 50px;
-
-    display: flex;
-    justify-content: center;
-    align-items: stretch;
-    gap: 2.5rem;
-
-    box-sizing: border-box;
-    z-index: 4;
-
-    border: 2px solid transparent;
-    border-radius: 20px;
-
-    background:
-        linear-gradient(var(--theme-card), var(--theme-card)) padding-box,
-        linear-gradient(to top, var(--theme-bg), var(--theme-text)) border-box;
+#secaodeadocao {
+    background-image: url(../assets/imagens/funda_da_pagina.png);
+    background-repeat: no-repeat;
+    background-size: auto 105%;
+    background-position: left -8rem bottom;
+    background-position-x: 17rem;
 }
 
-/* =========================================================
-   CADA OPÇÃO
-========================================================= */
 
-.opcao {
-    width: 250px;
+/* ==========================================================================
+   5. IMAGENS DE FUNDO: TEMA CLARO
+   ========================================================================== */
 
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+body.tema-claro #secaodeadocao {
+    background-image: url(../assets/imagens/gato_fundo_tema_claro.png);
+    background-repeat: no-repeat;
+    background-size: auto 105%;
+    background-position: right -12rem bottom;
 
-    text-align: center;
-    z-index: 4;
-    overflow: hidden;
+    /* Funde o fundo branco da foto com o fundo do tema (sem "retângulo") */
+    background-color: var(--theme-bg);
+    background-blend-mode: multiply;
 }
 
-/* =========================================================
-   ÍCONE / CÍRCULO
-========================================================= */
 
-.opcao span {
-    width: 50px;
-    height: 50px;
+/* ==========================================================================
+   6. BOTÕES
+   ========================================================================== */
 
-    margin-bottom: 0.6rem;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    font-size: 1.8rem;
-
+.botao-tema {
     background-color: var(--theme-bg-botao);
     color: var(--theme-text-botao);
-
-    border-radius: 50%;
-    overflow: hidden;
 }
 
-/* =========================================================
-   TÍTULO DA OPÇÃO
-========================================================= */
-
-.opcao h3 {
-    margin: 0 0 0.5rem;
-    font-size: 1.25rem;
-    color: var(--theme-text);
+.botao-tema a {
+    color: var(--theme-text-botao);
 }
-
-/* =========================================================
-   BOTÃO DA OPÇÃO
-========================================================= */
 
 .opcao button {
     width: 130px;
@@ -242,13 +190,11 @@ p {
     margin-top: 1rem;
 
     border-radius: 2rem;
-
     background-color: var(--theme-bg);
     color: var(--theme-text);
 
     font-size: 0.9rem;
     font-weight: bold;
-
     cursor: pointer;
 
     transition:
@@ -260,142 +206,107 @@ p {
 .opcao button:hover {
     background-color: var(--theme-grey-claro);
     color: var(--theme-text-botao);
-
     transform: translateY(-2px);
 }
 
-#texto-continuacao {
+
+/* ==========================================================================
+   7. CARDS / OPÇÕES
+   ========================================================================== */
+
+/* ---------- Container dos cards ---------- */
+
+.opcoes {
+    position: relative;
     z-index: 4;
+
+    width: 134%;
+    max-width: 895px;
+    margin-top: 2.2rem;
+    padding: 50px;
+
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 2.5rem;
+
+    border: 2px solid transparent;
+    border-radius: 20px;
+    background:
+        linear-gradient(var(--theme-bg), var(--theme-bg)) padding-box,
+        linear-gradient(to top, var(--theme-bg), var(--theme-text)) border-box;
+}
+
+/* ---------- Card individual ---------- */
+
+.opcao {
+    z-index: 4;
+    width: 250px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+}
+
+.opcao span {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 0.6rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 1.8rem;
+    background-color: var(--theme-bg-botao);
+    color: var(--theme-text-botao);
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.opcao h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.25rem;
+    color: var(--theme-text);
 }
 
 .img-opcao {
     height: 3rem;
 }
 
-/* =========================================================
-   RESPONSIVIDADE - TABLET
-========================================================= */
+/* ---------- Card que abre modal ---------- */
 
-@media (max-width: 768px) {
-
-    #texto {
-        position: absolute;
-        width: 55%;
-        height: 50%;
-        left: 8%;
-        top: 9%;
-    }
-
-    .opcoes {
-        width: 103%;
-    }
-
-    #secaodeadocao {
-        width: 100%;
-        padding: 0 1rem;
-        align-items: flex-start;
-        justify-content: center;
-        overflow: hidden;
-
-        background-position: 8%;
-        background-position-y: 91%;
-    }
-
-    /* Tema claro no tablet */
-    body.tema-claro #secaodeadocao {
-        background-position: -50%;
-        background-position-y: 71%;
-        background-size: 71rem;
-    }
-}
-
-
-/* =========================================================
-   RESPONSIVIDADE - CELULAR
-========================================================= */
-
-@media (max-width: 640px) {
-
-    #secaodeadocao {
-        width: 100%;
-        padding: 0 1rem;
-        align-items: flex-start;
-        justify-content: center;
-        overflow: hidden;
-        background-image: url(../assets/imagens/funda_da_pagina.png);
-        background-position: 28%;
-        background-position-y: 95%;
-        background-size: 86rem;
-    }
-
-    #texto {
-        position: static;
-        width: 84%;
-        max-width: 450px;
-        height: auto;
-        padding-top: 10rem;
-    }
-
-    #texto h1 {
-        font-size: clamp(4rem, 12vw, 4.5rem);
-        line-height: 0.95;
-    }
-
-    #texto p {
-        font-size: clamp(1.1rem, 4.5vw, 1.5rem);
-    }
-
-    #continuacao h2 {
-        margin: 0;
-        font-size: 2.4rem;
-        line-height: 1.1;
-        color: var(--theme-text);
-    }
-
-    #continuacao p {
-        max-width: 650px;
-        margin: 1rem auto 0;
-        font-size: 1.05rem;
-        line-height: 1.8;
-        color: var(--theme-muted);
-    }
-
-    .opcoes {
-        flex-direction: column;
-        align-items: center;
-        width: 146%;
-    }
-
-    /* Tema claro no celular */
-    body.tema-claro #secaodeadocao {
-        background-position: 28%;
-        background-size: 73rem;
-    }
-}
-
-.opcao[data-modal]{
+.opcao[data-modal] {
     cursor: pointer;
     padding: 0.75rem;
     border-radius: 16px;
-    transition: transform 0.3s ease, box-swadow 0.3s ease;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.opcao[data-modal]:hover{
-    transform:  translateY(-6px);
-    box-shadow: 0 12px 30px rgba(244, 201, 93, 0.18);
+.opcao[data-modal]:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(66, 66, 65, 0.28);
 }
 
 
-.modal{
+/* ==========================================================================
+   8. MODAL
+   ========================================================================== */
+
+/* ---------- Caixa do modal ---------- */
+
+.modal {
     margin: auto;
     padding: 0;
     width: min(92vw, 520px);
     max-height: 85vh;
     overflow-y: auto;
 
-    border: 1px solid var(--theme-muted);
+    border: 1px solid var(--theme-border);
     border-radius: 20px;
-    background-color: var(--theme-muted);
+    background-color: var(--theme-card);
     color: var(--theme-text);
 }
 
@@ -409,15 +320,25 @@ p {
 }
 
 @keyframes modal-aparecer {
-    from { opacity: 0; transform: translateY(20px) scale(0.97); }
-    to   { opacity: 1; transform: none; }
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
 }
-.modal-conteudo{
+
+/* ---------- Conteúdo ---------- */
+
+.modal-conteudo {
     position: relative;
     padding: 2rem 1.75rem;
 }
 
-.modal h3{
+.modal h3 {
     font-size: 1.6rem;
     margin-bottom: 0.75rem;
     color: var(--theme-text);
@@ -455,13 +376,17 @@ p {
     align-items: flex-start;
     gap: 0.75rem;
     line-height: 1.5;
+    color: var(--theme-text);
 }
+
 .modal-lista i {
     width: 20px;
     margin-top: 0.2rem;
     text-align: center;
     color: var(--theme-yellou);
 }
+
+/* ---------- Botão fechar ---------- */
 
 .modal-fechar {
     position: absolute;
@@ -481,9 +406,11 @@ p {
     transition: background-color 0.2s ease;
 }
 
-modal-fechar:hover {
-    background-color: rgba(128, 128, 128, 0.3);
+.modal-fechar:hover {
+    background-color: var(--theme-grey);
 }
+
+/* ---------- Link ---------- */
 
 .modal-link {
     display: inline-block;
@@ -499,7 +426,111 @@ modal-fechar:hover {
     transform: scale(1.05);
 }
 
-body.modal-aberto {
-    overflow: hidden;
+
+/* ==========================================================================
+   9. RESPONSIVIDADE
+   Mantenha SEMPRE no final do arquivo, para sobrescrever as regras acima.
+   Em cada breakpoint: tema escuro primeiro, tema claro depois
+   (o tema claro tem mais especificidade e precisa ser repetido).
+   ========================================================================== */
+
+/* ---------- Tablet (até 768px) ---------- */
+
+@media (max-width: 768px) {
+
+    /* Section + imagem (tema escuro) */
+    #secaodeadocao {
+        width: 100%;
+        padding: 0 1rem;
+        align-items: flex-start;
+        justify-content: center;
+        overflow: hidden;
+
+        background-size: 120vw auto;
+        background-position: 40% bottom;
+    }
+
+    /* Section + imagem (tema claro) */
+    body.tema-claro #secaodeadocao {
+        background-size: 120vw auto;
+        background-position: 60% bottom;
+    }
+
+    /* Texto */
+    #texto {
+        position: absolute;
+        width: 55%;
+        height: 50%;
+        left: 8%;
+        top: 9%;
+    }
+
+    /* Cards */
+    .opcoes {
+        width: 121%;
+    }
 }
 
+/* ---------- Celular (até 643px) ---------- */
+
+@media (max-width: 643px) {
+
+    /* Section + imagem (tema escuro) */
+    #secaodeadocao {
+        width: 100%;
+        padding: 0 1rem;
+        align-items: flex-start;
+        justify-content: center;
+        overflow: hidden;
+
+        background-size: 130vw auto;
+        background-position: 40% bottom;
+    }
+
+    /* Section + imagem (tema claro) */
+    body.tema-claro #secaodeadocao {
+        background-size: 130vw auto;
+        background-position: 60% bottom;
+    }
+
+    /* Texto */
+    #texto {
+        position: static;
+        width: 84%;
+        max-width: 450px;
+        height: auto;
+        padding-top: 10rem;
+    }
+
+    #texto h1 {
+        font-size: clamp(4rem, 12vw, 4.5rem);
+        line-height: 0.95;
+    }
+
+    #texto p {
+        font-size: clamp(1.1rem, 4.5vw, 1.5rem);
+    }
+
+    /* Seção de continuação */
+    #continuacao h2 {
+        margin: 0;
+        font-size: 2.4rem;
+        line-height: 1.1;
+        color: var(--theme-text);
+    }
+
+    #continuacao p {
+        max-width: 650px;
+        margin: 1rem auto 0;
+        font-size: 1.05rem;
+        line-height: 1.8;
+        color: var(--theme-muted);
+    }
+
+    /* Cards */
+    .opcoes {
+        flex-direction: column;
+        align-items: center;
+        width: 146%;
+    }
+}

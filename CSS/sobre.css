@@ -1,23 +1,58 @@
-
 /* =====================================================
-   PALETA DE CORES
+   ÍNDICE
+   1. CORES DESTA PÁGINA (apelidos das variáveis do root)
+   2. CONFIGURAÇÕES GERAIS
+   3. HERO GRID E IMAGEM PRINCIPAL
+   4. OBJETIVO
+   5. INFORMAÇÕES E CARDS
+   6. QUEM SOMOS E DESENVOLVEDORES
+   7. COMO FUNCIONA
+   8. AVISO
+   9. QUESTIONÁRIO (card, botão e imagem do gato)
+
+   Esta página NÃO define paleta própria. Todas as cores vêm do :root e do
+   body.tema-claro (--theme-*), então acompanham a troca de tema.
 ===================================================== */
 
-:root {
-    --preto: #080605;
-    --card: #15100E;
-    --card-secundario: #211B18;
-    --vermelho: #B90020;
-    --vermelho-hover: #D00028;
-    --dourado: #F2C14E;
-    --branco: #F7F1EB;
-    --cinza: #B9ADA5;
-    --borda: #302925;
+
+/* =====================================================
+   1. CORES DESTA PÁGINA
+   Apelidos criados no body (e não no :root) para que eles sejam
+   recalculados quando body.tema-claro trocar as variáveis --theme-*.
+
+   Tabela de equivalência com a paleta antiga:
+   --preto            -> --theme-bg
+   --card             -> --theme-card
+   --card-secundario  -> --surface-2 (mistura de --theme-text com --theme-card)
+   --vermelho         -> --theme-red-dark
+   --vermelho-hover   -> --theme-red-dark mais claro (color-mix)
+   --dourado          -> --theme-yellou
+   --branco           -> --theme-text
+   --cinza            -> --theme-muted
+   --borda            -> --theme-border
+   #FF4545            -> --accent (amarelo no escuro, vermelho escuro no claro)
+===================================================== */
+
+body {
+    /* Superfície secundária: um tom acima do card, em qualquer tema */
+    --surface-2: color-mix(in srgb, var(--theme-text) 7%, var(--theme-card));
+
+    /* Cor de destaque para textos pequenos (rótulos, links, números) */
+    --accent: var(--theme-yellou);
+
+    /* Texto sobre cores que não mudam com o tema (vermelho e amarelo) */
+    --on-red: #FFFFFF;
+    --on-yellow: #000000;
+}
+
+body.tema-claro {
+    /* O amarelo some no fundo branco, então usamos o vermelho escuro */
+    --accent: var(--theme-red-dark);
 }
 
 
 /* =====================================================
-   CONFIGURAÇÕES GERAIS
+   2. CONFIGURAÇÕES GERAIS
 ===================================================== */
 
 * {
@@ -25,8 +60,8 @@
 }
 
 body {
-    background: var(--preto);
-    color: var(--branco);
+    background: var(--theme-bg);
+    color: var(--theme-text);
 }
 
 main {
@@ -40,10 +75,8 @@ img {
 }
 
 
-
-
 /* =====================================================
-   HERO GRID
+   3. HERO GRID E IMAGEM PRINCIPAL
 ===================================================== */
 
 .hero-grid {
@@ -51,11 +84,6 @@ img {
     align-items: stretch;
     margin-bottom: 30px;
 }
-
-
-/* =====================================================
-   IMAGEM PRINCIPAL
-===================================================== */
 
 .hero-image {
     width: 100%;
@@ -78,14 +106,15 @@ img {
 
 
 /* =====================================================
-   OBJETIVO
+   4. OBJETIVO
+   Fundo vermelho igual nos dois temas, por isso o texto usa --on-red.
 ===================================================== */
 
 .objective {
     padding: 40px;
-    background: var(--vermelho);
-    color: var(--branco);
-    border-bottom: 4px solid var(--dourado);
+    background: var(--theme-red-dark);
+    color: var(--on-red);
+    border-bottom: 4px solid var(--theme-yellou);
     border-radius: 20px;
 
     display: flex;
@@ -99,24 +128,24 @@ img {
     font-weight: bold;
     text-transform: uppercase;
     letter-spacing: 1.5px;
-    color: var(--branco);
+    color: var(--on-red);
 }
 
 .objective h2 {
     max-width: 250px;
     margin-bottom: 25px;
     line-height: 1.1;
-    color: var(--branco);
+    color: var(--on-red);
 }
 
 .objective p {
     line-height: 1.65;
-    color: var(--branco);
+    color: var(--on-red);
 }
 
 
 /* =====================================================
-   INFORMAÇÕES
+   5. INFORMAÇÕES E CARDS
 ===================================================== */
 
 .info-grid {
@@ -125,16 +154,11 @@ img {
     align-items: stretch;
 }
 
-
-/* =====================================================
-   CARDS
-===================================================== */
-
 .card {
     min-width: 0;
     border-radius: 20px;
-    border: 1px solid var(--borda);
-    background: var(--card);
+    border: 1px solid var(--theme-border);
+    background: var(--theme-card);
 }
 
 .card-title {
@@ -144,7 +168,7 @@ img {
     font-size: 25px;
     font-weight: 900;
     text-transform: uppercase;
-    color: var(--branco);
+    color: var(--theme-text);
 }
 
 .card-title::before {
@@ -154,33 +178,28 @@ img {
     top: 3px;
     width: 6px;
     height: 25px;
-    background: var(--dourado);
+    background: var(--theme-yellou);
     border-radius: 5px;
 }
 
 .card p {
     font-size: 18px;
     line-height: 1.65;
-    color: var(--cinza);
+    color: var(--theme-muted);
 }
 
 
 /* =====================================================
-   QUEM SOMOS
+   6. QUEM SOMOS E DESENVOLVEDORES
 ===================================================== */
 
 .quem-somos {
-    background: var(--card);
+    background: var(--theme-card);
 }
 
 .quem-somos p {
-    color: var(--cinza);
+    color: var(--theme-muted);
 }
-
-
-/* =====================================================
-   DESENVOLVEDORES
-===================================================== */
 
 .dev-title {
     margin-top: 40px;
@@ -189,7 +208,7 @@ img {
     font-weight: bold;
     letter-spacing: 2px;
     text-transform: uppercase;
-    color: #FF4545;
+    color: var(--accent);
 }
 
 .devs {
@@ -204,22 +223,22 @@ img {
     gap: 5px;
     padding: 18px;
     border-radius: 25px;
-    background: var(--card-secundario);
+    background: var(--surface-2);
 }
 
 .dev strong {
     font-size: 16px;
-    color: var(--branco);
+    color: var(--theme-text);
     overflow-wrap: anywhere;
 }
 
 .github {
     font-size: 14px;
-    color: #FF4545;
+    color: var(--accent);
 }
 
 .github a {
-    color: #FF4545;
+    color: var(--accent);
     text-decoration: none;
     font-weight: 500;
 }
@@ -230,21 +249,21 @@ img {
 
 
 /* =====================================================
-   COMO FUNCIONA
+   7. COMO FUNCIONA
 ===================================================== */
 
 .como-funciona {
-    background: #050403;
-    border: 1px solid #211B18;
-    color: var(--branco);
+    background: var(--theme-bg);
+    border: 1px solid var(--theme-border);
+    color: var(--theme-text);
 }
 
 .como-funciona .card-title {
-    color: var(--branco);
+    color: var(--theme-text);
 }
 
 .como-funciona .card-title::before {
-    background: var(--dourado);
+    background: var(--theme-yellou);
 }
 
 .steps {
@@ -258,8 +277,8 @@ img {
     display: grid;
     align-items: start;
     padding-bottom: 20px;
-    border-bottom: 1px solid #211B18;
-    color: var(--cinza);
+    border-bottom: 1px solid var(--theme-border);
+    color: var(--theme-muted);
     line-height: 1.55;
 }
 
@@ -268,22 +287,22 @@ img {
 }
 
 .step-number {
-    color: #FF4545;
+    color: var(--accent);
     font-size: 19px;
     font-weight: 900;
 }
 
 
 /* =====================================================
-   AVISO
+   8. AVISO
 ===================================================== */
 
 .warning {
     align-items: center;
     gap: 20px;
     margin-bottom: 30px;
-    background: #100C09;
-    border: 1px solid #806014;
+    background: var(--theme-card);
+    border: 1px solid color-mix(in srgb, var(--theme-yellou) 55%, var(--theme-bg));
     border-radius: 20px;
 }
 
@@ -291,21 +310,21 @@ img {
     display: inline-block;
     width: fit-content;
     padding: 7px 15px;
-    background: var(--dourado);
+    background: var(--theme-yellou);
     border-radius: 5px;
     font-size: 14px;
-    color: var(--preto);
+    color: var(--on-yellow);
 }
 
 .warning p {
     font-size: 16px;
     line-height: 1.65;
-    color: var(--branco);
+    color: var(--theme-text);
 }
 
 
 /* =====================================================
-   ÁREA DO QUESTIONÁRIO
+   9. QUESTIONÁRIO
 ===================================================== */
 
 .questionnaire-grid {
@@ -315,15 +334,12 @@ img {
     align-items: stretch;
 }
 
-
-/* =====================================================
-   CARD QUESTIONÁRIO
-===================================================== */
+/* ---------- Card ---------- */
 
 .questionnaire {
     min-width: 0;
-    background: var(--card);
-    border: 1px solid var(--borda);
+    background: var(--theme-card);
+    border: 1px solid var(--theme-border);
     border-radius: 20px;
 
     display: flex;
@@ -338,7 +354,7 @@ img {
     font-size: 14px;
     font-weight: bold;
     letter-spacing: 2px;
-    color: #FF4545;
+    color: var(--accent);
 }
 
 .questionnaire h2 {
@@ -346,27 +362,24 @@ img {
     margin-bottom: 15px;
     line-height: 1.1;
     font-weight: 900;
-    color: var(--branco);
+    color: var(--theme-text);
 }
 
 .questionnaire p {
     max-width: 440px;
     font-size: 17px;
     line-height: 1.6;
-    color: var(--cinza);
+    color: var(--theme-muted);
 }
 
-
-/* =====================================================
-   BOTÃO QUESTIONÁRIO
-===================================================== */
+/* ---------- Botão (mesmo padrão dos botões do resto do site) ---------- */
 
 .questionnaire-button {
     display: inline-block;
     width: fit-content;
     padding: 15px 25px;
-    background: var(--vermelho);
-    color: var(--branco);
+    background: var(--theme-bg-botao);
+    color: var(--theme-text-botao);
     border-radius: 30px;
     font-size: 17px;
     font-weight: bold;
@@ -375,19 +388,17 @@ img {
 }
 
 .questionnaire-button:hover {
-    background: var(--vermelho-hover);
+    background: var(--theme-grey-claro);
+    color: var(--theme-text-botao);
     transform: translateY(-3px);
 }
 
-
-/* =====================================================
-   IMAGEM DO GATO
-===================================================== */
+/* ---------- Imagem do gato ---------- */
 
 .cat-image {
     min-width: 0;
     overflow: hidden;
-    border: 1px solid var(--borda);
+    border: 1px solid var(--theme-border);
     border-radius: 20px;
 }
 
@@ -403,6 +414,3 @@ img {
 .cat-image:hover img {
     transform: scale(1.04);
 }
-
-
-        

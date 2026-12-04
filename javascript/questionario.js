@@ -1,6 +1,6 @@
 // =====================================================
 // AJ.APET — Questionário
-// 1) Cabeçalho: menu hambúrguer e botão de tema
+// 1) Cabeçalho: menu hambúrguer
 // 2) Formulário: validação e envio
 // =====================================================
 
@@ -11,11 +11,8 @@
 
 const menuLinks = document.getElementById("menu-links");
 const botaoMenu = document.getElementById("menu-hb");
-const botaoTema = document.getElementById("bnt-tema");
 
 const CLASSE_MENU_ABERTO = "menu-aberto";
-const CLASSE_TEMA_CLARO = "tema-claro";
-const CHAVE_TEMA = "tema";
 const LARGURA_DESKTOP = 640; // mesmo ponto do "sm" do Tailwind
 
 // ---------- Menu hambúrguer ----------
@@ -48,48 +45,6 @@ if (menuLinks && botaoMenu) {
     // Se a tela voltar a ser grande, fecha o menu
     window.addEventListener("resize", () => {
         if (window.innerWidth >= LARGURA_DESKTOP) definirMenu(false);
-    });
-}
-
-// ---------- Botão de tema (claro / escuro) ----------
-
-function lerTemaSalvo() {
-    try {
-        return localStorage.getItem(CHAVE_TEMA) === "claro";
-    } catch (erro) {
-        return false; // sem acesso ao armazenamento: usa o tema escuro
-    }
-}
-
-function salvarTema(claro) {
-    try {
-        localStorage.setItem(CHAVE_TEMA, claro ? "claro" : "escuro");
-    } catch (erro) {
-        // ignora: o tema só não será lembrado na próxima visita
-    }
-}
-
-function aplicarTema(claro) {
-    document.body.classList.toggle(CLASSE_TEMA_CLARO, claro);
-
-    // No tema escuro mostra o sol (vai para o claro); no claro mostra a lua
-    const icone = botaoTema.querySelector("i");
-    icone.classList.toggle("fa-sun", !claro);
-    icone.classList.toggle("fa-moon", claro);
-
-    botaoTema.setAttribute(
-        "aria-label",
-        claro ? "Ativar modo escuro" : "Ativar modo claro"
-    );
-}
-
-if (botaoTema) {
-    aplicarTema(lerTemaSalvo());
-
-    botaoTema.addEventListener("click", () => {
-        const claro = !document.body.classList.contains(CLASSE_TEMA_CLARO);
-        aplicarTema(claro);
-        salvarTema(claro);
     });
 }
 

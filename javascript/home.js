@@ -1,11 +1,11 @@
-const cartoes = document.querySelectorAll(".opcao[data-modal]");
-const janelas = document.querySelectorAll(".modal");
+const cartoes = document.querySelectorAll(".opcao[data-modal]"); //Pega todos as classses .opcoe com a atributo modal
+const janelas = document.querySelectorAll(".modal"); //Pega todos os atributos com a classe modal 
 
 cartoes.forEach(function (cartao) {
     cartao.addEventListener("click", function () {
         const janela = document.getElementById(cartao.dataset.modal);
-        janela.showModal();
-        document.body.classList.add("modal-aberto");
+        janela.showModal(); //Abri a janela correspondende ao cortão. 
+        document.body.classList.add("modal-aberto"); // Aplicar a classe modal-aberto para adicionar os elementos de css 
     });
 });
 

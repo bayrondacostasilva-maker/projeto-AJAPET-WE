@@ -45,6 +45,7 @@ projeto-A.JAPET/
 │   ├── tema.js                   # Alternância entre tema claro e escuro 
 │   ├── menu.js                   # Menu responsivo (botão hambúrguer) 
 │   ├── home.js                   # Interações da página inicial 
+│   ├── sobre.js                  #Interações da pagian sobre
 │   └── questionario.js           # Lógica do formulário do questionário 
 ├── cuidado.html/ 
 │   └── index.html                # Página de cuidados 

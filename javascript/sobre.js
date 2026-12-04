@@ -1,4 +1,3 @@
-
 const botoesDev = document.querySelectorAll(".dev-button");
 const devInfo = document.getElementById("devInfo");
 const closeInfo = document.getElementById("closeInfo");
@@ -24,7 +23,7 @@ const desenvolvedores = {
     denys: {
         role: "INTEGRANTE DA EQUIPE",
         name: "Denys Celso Leal Reis",
-        subtitle: "Integrante da equipe de desenvolvimento do AJ.APET.",
+        subtitle: "Responsável pelo desenvolvimento da página sobre e integrante da equipe de desenvolvimento do AJ.APET.",
         description: "Sou estudante da área de tecnologia e faço parte da equipe de desenvolvimento do AJ.APET. Contribuo para a construção da plataforma, que tem como objetivo incentivar a adoção responsável de animais e compartilhar informações sobre seus cuidados. O projeto é resultado do trabalho em equipe, com a colaboração de todos os envolvidos no desenvolvimento.",
         email: "denyr@acad.ifma.edu.br",
         github: "Denys Celso Leal Reis",
@@ -48,10 +47,6 @@ const desenvolvedores = {
 botoesDev.forEach(botao => {
     botao.addEventListener("click", () => {
 
-        botao.classList.remove("clicked");
-        void botao.offsetWidth;
-        botao.classList.add("clicked");
-
         const jaSelecionado = botao.classList.contains("selecionado");
 
         botoesDev.forEach(b => {
@@ -66,11 +61,6 @@ botoesDev.forEach(botao => {
 
         const dev = desenvolvedores[botao.dataset.dev];
 
-        if (!dev) {
-            devInfo.hidden = true;
-            devInfo.classList.remove("ativo");
-            return;
-        }
 
         devRole.textContent = dev.role;
         devName.textContent = dev.name;
@@ -79,7 +69,7 @@ botoesDev.forEach(botao => {
 
         devContact.innerHTML = `
                     <p>
-                        📩 <strong>E-mail:</strong>
+                         📩 <strong>E-mail:</strong>
                         <a href="mailto:${dev.email}" class="break-all">${dev.email}</a>
                     </p>
 
@@ -103,18 +93,6 @@ botoesDev.forEach(botao => {
         devInfo.classList.add("ativo");
         botao.classList.add("selecionado");
 
-        devInfo.scrollIntoView({
-            behavior: "smooth",
-            block: "nearest"
-        });
-    });
-});
-
-closeInfo.addEventListener("click", () => {
-    devInfo.hidden = true;
-    devInfo.classList.remove("ativo");
-
-    botoesDev.forEach(botao => {
-        botao.classList.remove("selecionado");
+      
     });
 });

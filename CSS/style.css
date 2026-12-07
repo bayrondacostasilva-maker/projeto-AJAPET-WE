@@ -4,7 +4,9 @@
 /* =========================
    PALETA DE CORES DO TEMA PADRÃO DO SITE
 ========================= */
-
+html{
+    scroll-behavior: smooth;
+}
 :root {
     --theme-bg: #000000;
     --theme-text: #FFFFFF;

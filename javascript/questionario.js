@@ -69,7 +69,9 @@ const campos = [
     { chave: "porte", rotulo: "Porte", tipo: "select" },
     { chave: "vacinado", rotulo: "Está com a vacinação em dia?", tipo: "radio" },
     { chave: "castrado", rotulo: "Já é castrado(a)?", tipo: "radio" },
-    { chave: "alimentacao", rotulo: "Como é a alimentação atual?", tipo: "select" }
+    { chave: "alimentacao", rotulo: "Como é a alimentação atual?", tipo: "select" },
+    { chave: "observacoes", rotulo: "Alguma observação ou dificuldade que você tem com o cuidado do seu pet?", tipo: "texto" }
+
 ];
 
 // Caixa que mostra os avisos de erro (criada uma vez e reaproveitada)
